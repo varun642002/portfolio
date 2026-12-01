@@ -71,6 +71,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .links a span{display:block;transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .links a span:last-child{position:absolute;top:100%;left:0}
 .links a:hover span{transform:translateY(-100%)}
+/* the rule under the link the reader is actually inside */
+.links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.links a.on::after{transform:scaleX(1)}
 @media (max-width:860px){.links{display:none}}
 
 /* ---------- hero ---------- */
@@ -186,7 +189,8 @@ h2 .serif{color:var(--accent);letter-spacing:-.02em}
 .feats li i{font:500 11px var(--mono);font-style:normal;color:var(--accent)}
 @media (max-width:480px){.feats{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 11px var(--mono);padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip{font:500 11px var(--mono);padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:color .35s,border-color .35s,transform .35s cubic-bezier(.7,0,.2,1)}
+.chip:hover{color:var(--text);border-color:var(--accent);transform:translateY(-3px)}
 .ch-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .stage{position:relative;display:grid;place-items:center;perspective:1400px;min-height:640px}
 .halo{position:absolute;width:520px;height:520px;max-width:100%;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--steel),var(--accent));filter:blur(70px);opacity:.33;animation:spin 12s linear infinite}
@@ -1235,7 +1239,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
      .from('.s-coach .sync',{x:60,opacity:0,duration:.7},.8)
      .from('.mini-phone i',{scaleX:0,transformOrigin:'left',stagger:.08,duration:.4},1);
   }
-  var builders={'p-ignyt':ignytTL,'p-erp':erpTL,'p-plugins':pluginTL,'p-coach':coachTL};
+  function novaTL(t){
+    t.fromTo('.s-nova .browser',{rotateY:26,rotateX:14,y:120,scale:.82,opacity:0},{rotateY:0,rotateX:0,y:0,scale:1,opacity:1,duration:1,ease:'power2.out'})
+     .from('.s-nova .b-bar i',{scale:0,stagger:.07,duration:.35,ease:'back.out(3)'},.25)
+     .from('.s-nova .b-url',{x:-24,opacity:0,duration:.5},.35)
+     .from('.s-nova .brand img',{rotate:-180,scale:0,duration:.8,ease:'back.out(2)'},.3)
+     .from('.s-nova .b-side span',{x:-30,opacity:0,stagger:.05,duration:.4},.4)
+     .from('.s-nova .kpi',{y:34,opacity:0,stagger:.09,duration:.5},.45)
+     .add(ecount('.s-nova'),.5)
+     .from('.s-nova .rowi',{x:40,opacity:0,stagger:.12,duration:.5},.6)
+     .from('.s-nova .rowi em',{scale:.4,opacity:0,stagger:.12,duration:.45,ease:'back.out(2.4)'},.72)
+     .from('.s-nova .mock-note',{opacity:0,y:14,duration:.5},1.1);
+  }
+  var builders={'p-ignyt':ignytTL,'p-erp':erpTL,'p-plugins':pluginTL,'p-coach':coachTL,'p-nova':novaTL};
 
   mm.add('(min-width:961px)',function(){
     $$('[data-pin]').forEach(function(pin){
@@ -1243,7 +1259,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       var t=gsap.timeline({scrollTrigger:{trigger:pin,start:'top top',end:'+=1100',scrub:1,pin:true,anticipatePin:1}});
       t.from($$('.feats li',pin),{x:-40,opacity:0,stagger:.06,duration:.4},0)
        .from($$('.ch-copy h3, .ch-copy .lead, .ch-copy .chips, .ch-copy .ch-links',pin),{y:50,opacity:0,stagger:.08,duration:.5},0);
-      builders[id](t);
+      if(builders[id]) builders[id](t);
       t.to({}, {duration:.4});
     });
   });
@@ -1251,7 +1267,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     $$('[data-pin]').forEach(function(pin){
       var id=pin.closest('.chapter').id;
       var t=gsap.timeline({scrollTrigger:{trigger:$('.stage',pin),start:'top 75%'},defaults:{ease:'expo.out'}});
-      builders[id](t); t.timeScale(1.4);
+      if(builders[id]) builders[id](t); t.timeScale(1.4);
       gsap.from($$('.feats li',pin),{x:-30,opacity:0,stagger:.05,duration:.8,ease:'expo.out',scrollTrigger:{trigger:$('.feats',pin),start:'top 85%'}});
     });
   });
@@ -1322,6 +1338,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   gsap.from('.mail',{y:40,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.mail',start:'top 92%'}});
   gsap.from('.orb',{scale:0,duration:1.4,ease:'elastic.out(1,.5)',scrollTrigger:{trigger:'.orb',start:'top 95%'}});
   gsap.to('.orb',{rotate:360,ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* ---------- second pass of motion ---------- *
+   * Everything below sits after the `!hasG || reduce` return above, so it is
+   * already off for reduced motion and for a page without GSAP. Each effect
+   * writes a property nothing else animates, so none of it fights the
+   * timelines already built.
+   */
+
+  /* chips deal in, one group at a time */
+  $('.chips').forEach(function(g){
+    gsap.from($('.chip',g),{y:18,scale:.86,opacity:0,stagger:.045,duration:.6,ease:'back.out(2)',
+      scrollTrigger:{trigger:g,start:'top 94%'}});
+  });
+
+  /* the numbers in the feature lists land a beat after their row */
+  $('.feats').forEach(function(l){
+    gsap.from($('li i',l),{scale:0,opacity:0,stagger:.05,duration:.5,ease:'back.out(3)',
+      scrollTrigger:{trigger:l,start:'top 88%'}});
+  });
+
+  /* halos breathe. Opacity and blur only: the conic gradient's rotation is a
+   * CSS animation, and touching transform here would stop it dead. */
+  $('.halo').forEach(function(h,i){
+    gsap.to(h,{opacity:.5,filter:'blur(92px)',duration:4+i*.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  });
+
+  /* the top bar stretches with scroll speed */
+  var barY=gsap.quickTo('.progress','scaleY',{duration:.45,ease:'power3.out'});
+  ScrollTrigger.create({onUpdate:function(s){barY(1+Math.min(Math.abs(s.getVelocity())/1100,1.2))}});
+
+  /* the nav underlines whichever section the reader is actually inside */
+  $('.links a').forEach(function(a){
+    var sec=$(a.getAttribute('href'));
+    if(!sec) return;
+    ScrollTrigger.create({trigger:sec,start:'top 45%',end:'bottom 45%',
+      onToggle:function(s){a.classList.toggle('on',s.isActive)}});
+  });
+
+  /* section labels resolve out of noise as they arrive */
+  $('.eyebrow i').forEach(function(e){
+    e.dataset.text=e.textContent;
+    ScrollTrigger.create({trigger:e,start:'top 90%',once:true,onEnter:function(){scramble(e)}});
+  });
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
