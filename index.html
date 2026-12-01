@@ -1347,20 +1347,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    */
 
   /* chips deal in, one group at a time */
-  $('.chips').forEach(function(g){
-    gsap.from($('.chip',g),{y:18,scale:.86,opacity:0,stagger:.045,duration:.6,ease:'back.out(2)',
+  $$('.chips').forEach(function(g){
+    gsap.from($$('.chip',g),{y:18,scale:.86,opacity:0,stagger:.045,duration:.6,ease:'back.out(2)',
       scrollTrigger:{trigger:g,start:'top 94%'}});
   });
 
   /* the numbers in the feature lists land a beat after their row */
-  $('.feats').forEach(function(l){
-    gsap.from($('li i',l),{scale:0,opacity:0,stagger:.05,duration:.5,ease:'back.out(3)',
+  $$('.feats').forEach(function(l){
+    gsap.from($$('li i',l),{scale:0,opacity:0,stagger:.05,duration:.5,ease:'back.out(3)',
       scrollTrigger:{trigger:l,start:'top 88%'}});
   });
 
   /* halos breathe. Opacity and blur only: the conic gradient's rotation is a
    * CSS animation, and touching transform here would stop it dead. */
-  $('.halo').forEach(function(h,i){
+  $$('.halo').forEach(function(h,i){
     gsap.to(h,{opacity:.5,filter:'blur(92px)',duration:4+i*.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
   });
 
@@ -1369,7 +1369,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   ScrollTrigger.create({onUpdate:function(s){barY(1+Math.min(Math.abs(s.getVelocity())/1100,1.2))}});
 
   /* the nav underlines whichever section the reader is actually inside */
-  $('.links a').forEach(function(a){
+  $$('.links a').forEach(function(a){
     var sec=$(a.getAttribute('href'));
     if(!sec) return;
     ScrollTrigger.create({trigger:sec,start:'top 45%',end:'bottom 45%',
@@ -1377,7 +1377,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   });
 
   /* section labels resolve out of noise as they arrive */
-  $('.eyebrow i').forEach(function(e){
+  $$('.eyebrow i').forEach(function(e){
     e.dataset.text=e.textContent;
     ScrollTrigger.create({trigger:e,start:'top 90%',once:true,onEnter:function(){scramble(e)}});
   });
