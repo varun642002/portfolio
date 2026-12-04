@@ -383,23 +383,53 @@ h2 .serif{color:var(--accent);letter-spacing:-.02em}
 .ecard:hover .shine{transform:translateX(100%);transition:transform 1.2s}
 
 /* ---------- certifications ---------- */
-.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;perspective:1400px}
-@media (max-width:1000px){.certs{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.certs{grid-template-columns:1fr}}
-.cert{position:relative;border-radius:22px;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;will-change:transform}
-.cert:hover{border-color:var(--accent);transform:translateY(-10px)}
-.cert .img{display:block;width:100%;padding:0;position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden;cursor:zoom-in}
-.cert .img img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.cert:hover .img img{transform:scale(1.08)}
-.cert .img::after{content:"View";position:absolute;inset:0;display:grid;place-items:center;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(11,11,14,.55);opacity:0;transition:opacity .3s}
-.cert:hover .img::after{opacity:1}
-.cert .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
-.cert .top{display:flex;justify-content:space-between;align-items:center}
-.cert .badge{width:40px;height:40px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font:700 12px var(--display);color:var(--accent)}
-.cert .yr{font:500 11px var(--mono);color:var(--muted);letter-spacing:.08em}
-.cert h4{font:700 17px/1.2 var(--display);letter-spacing:-.01em;margin-top:14px}
-.cert .iss{font-size:13px;color:var(--muted);margin-top:6px}
-.cert .verify{margin-top:auto;padding-top:16px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.cwall{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;margin-top:60px;align-items:start}
+.clist{list-style:none;border-top:1px solid var(--line)}
+.citem{position:relative;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.citem::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.citem.on::after{transform:scaleX(1)}
+.crow{flex:1;display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;padding:22px 0;text-align:left;cursor:pointer;min-width:0}
+.cn{font:500 12px var(--mono);color:#55555F;transition:color .5s}
+.ct{min-width:0}
+.ct b{display:block;font:600 clamp(17px,1.55vw,22px)/1.22 var(--display);letter-spacing:-.015em;color:var(--muted);transition:color .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ct small{display:block;margin-top:5px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#55555F;transition:color .5s}
+.cy{font:500 12px var(--mono);color:#55555F}
+.citem.on .cn{color:var(--accent)}
+.citem.on .ct b,.citem:hover .ct b{color:var(--text)}
+.citem.on .ct b{transform:translateX(8px)}
+.citem.on .ct small{color:var(--muted)}
+.cv{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-left:18px;opacity:0;transform:translateX(-6px);transition:opacity .4s,transform .4s;white-space:nowrap}
+.citem.on .cv,.citem:hover .cv,.cv:focus{opacity:1;transform:none}
+.cthumb{display:none}
+.cview{position:sticky;top:120px}
+.cstage{perspective:1400px}
+.cframe{position:relative;aspect-ratio:4/3;border-radius:4px;background:#F4F1EA;box-shadow:0 60px 110px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.05);cursor:zoom-in;transform-style:preserve-3d;will-change:transform}
+.cframe::before{content:"";position:absolute;inset:12px;border:1px solid #D9D3C7;pointer-events:none;z-index:2}
+.cframe img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:cover;opacity:0;transform:scale(1.05);filter:blur(8px) grayscale(.4);clip-path:inset(0 0 100% 0);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s,clip-path .9s cubic-bezier(.76,0,.24,1)}
+.cframe img.on{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0% 0)}
+.cframe .glare{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(500px circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.22),transparent 45%);mix-blend-mode:soft-light}
+.cseal{position:absolute;right:-26px;bottom:-26px;z-index:4;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF7A3D,#C2410C);box-shadow:0 12px 30px -8px rgba(194,65,12,.7),inset 0 0 0 4px rgba(255,255,255,.12);display:grid;place-items:center;color:#fff}
+.cseal svg{position:absolute;inset:0;animation:spin 16s linear infinite}
+.cseal text{font:600 8px var(--mono);letter-spacing:2.4px;fill:rgba(255,255,255,.85);text-transform:uppercase}
+.cseal b{font:700 15px var(--display)}
+.cmeta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:30px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cmeta .cm-n b{color:var(--accent);font-weight:500}
+.cmeta .cm-iss{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmeta a{color:var(--accent)}
+.cnav{display:flex;gap:8px;margin-top:18px;justify-content:center}
+.cnav i{width:18px;height:2px;border-radius:2px;background:#2E2E36;transition:background .4s,width .4s}
+.cnav i.on{width:36px;background:var(--accent)}
+@media (max-width:900px){
+  .cwall{grid-template-columns:1fr;gap:0}
+  .cview{display:none}
+  .crow{grid-template-columns:28px 1fr 72px;gap:12px;padding:18px 0}
+  .cy{display:none}
+  .cthumb{display:block;width:72px;height:54px;object-fit:cover;border-radius:4px;border:3px solid #F4F1EA}
+  .citem{flex-wrap:wrap}
+  .crow{flex:1 1 100%}
+  .citem.on .ct b{transform:none}
+  .cv{opacity:1;transform:none;padding:0 0 16px 40px;margin-top:-6px}
+}
 .lightbox{position:fixed;inset:0;z-index:150;background:rgba(11,11,14,.9);backdrop-filter:blur(14px);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s;cursor:zoom-out}
 .lightbox.on{opacity:1;pointer-events:auto}
 .lightbox img{max-width:92vw;max-height:85vh;border-radius:16px;transform:scale(.92);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -482,8 +512,8 @@ body{background:transparent}
 .chip{transition:transform .3s,border-color .3s,color .3s}
 .chip:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
 @keyframes jelly{0%{transform:scale(1)}30%{transform:scale(1.18,.86)}50%{transform:scale(.9,1.1)}70%{transform:scale(1.06,.96)}100%{transform:scale(1)}}
-.cert,.ecard,.acard,.wcard{isolation:isolate}
-.cert::after,.ecard::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.05) 49%,rgba(255,176,31,.05) 51%,transparent 60%);background-size:250% 100%;animation:holo 9s ease-in-out infinite;animation-delay:calc(var(--k,0)*.6s)}
+.ecard,.acard,.wcard{isolation:isolate}
+.ecard::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.05) 49%,rgba(255,176,31,.05) 51%,transparent 60%);background-size:250% 100%;animation:holo 9s ease-in-out infinite;animation-delay:calc(var(--k,0)*.6s)}
 @keyframes holo{0%,60%{background-position:150% 0}100%{background-position:-150% 0}}
 .scrollbadge{position:fixed;right:22px;bottom:22px;z-index:85;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:rgba(17,17,21,.75);backdrop-filter:blur(8px);border:1px solid var(--line);cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
 .scrollbadge.on{opacity:1;transform:none}
@@ -604,6 +634,7 @@ body{background:transparent}
 .rail .dot{position:absolute;left:-4px;top:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--accent2);box-shadow:0 0 14px 3px rgba(255,140,40,.5)}
 .rail .lbl{position:absolute;left:18px;top:0;margin-top:-8px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:opacity .3s}
 @media (max-width:1180px){.rail{display:none}}
+@media (max-width:1500px){.rail{left:14px}.rail .lbl{display:none}}
 .wr{display:inline-block;will-change:transform,filter}
 .btn.fire{overflow:hidden}
 .btn.fire::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:btnShine 6s ease-in-out infinite;pointer-events:none}
@@ -1104,8 +1135,8 @@ html.lit .rail .dot{background:#fff}
 <section id="certifications" class="wrap">
   <div class="eyebrow">07 <i>/ Certifications</i></div>
   <h2><span class="split-line"><span>Always</span></span><span class="split-line"><span><span class="serif">learning.</span></span></span></h2>
-  <p class="sub">Eight verified credentials across AI, machine learning, statistics, finance, management and governance. Tap a certificate to view it.</p>
-  <div class="certs" id="certs"></div>
+  <p class="sub">Eight verified credentials across AI, machine learning, statistics, finance, management and governance. Hover or scroll through the list; select one to open it.</p>
+  <div class="cwall" id="certs"></div>
 </section>
 
 <!-- ================= SKILLS ================= -->
@@ -1216,7 +1247,10 @@ html.lit .rail .dot{background:#fff}
     img.style.transform='rotateY('+(i/BADGES.length*360)+'deg) translateZ('+R+'px)'; ring.appendChild(img);
   });
   $('#pgrid').innerHTML = PLUGINS.map(function(p){return '<a class="ptile" href="https://github.com/varun642002/'+p[0]+'" target="_blank" rel="noopener" data-cursor="Repo">'+p[0]+'<small>'+p[1]+'</small></a>'}).join('');
-  $('#certs').innerHTML = CERTS.map(function(c){return '<article class="cert"><button class="img" data-src="assets/certs/'+c[4]+'.jpeg" aria-label="View certificate: '+esc(c[2])+'"><img loading="lazy" src="assets/certs/'+c[4]+'.jpeg" alt="'+esc(c[2])+' certificate"></button><div class="body"><div class="top"><span class="badge">'+c[0]+'</span><span class="yr">'+c[1]+'</span></div><h4>'+esc(c[2])+'</h4><span class="iss">'+esc(c[3])+'</span><a class="verify" href="https://coursera.org/verify/'+c[4]+'" target="_blank" rel="noopener">Verify credential ↗</a></div></article>'}).join('');
+  $('#certs').innerHTML = '<ol class="clist">'+CERTS.map(function(c,i){var n=String(i+1).padStart(2,'0'); return '<li class="citem" data-i="'+i+'"><button class="crow" type="button" data-src="assets/certs/'+c[4]+'.jpeg" aria-label="'+esc(c[2])+', '+esc(c[3])+', '+c[1]+'. View certificate"><span class="cn">'+n+'</span><span class="ct"><b>'+esc(c[2])+'</b><small>'+esc(c[3])+'</small></span><span class="cy">'+c[1]+'</span><img class="cthumb" loading="lazy" src="assets/certs/'+c[4]+'.jpeg" alt=""></button><a class="cv" href="https://coursera.org/verify/'+c[4]+'" target="_blank" rel="noopener">Verify ↗</a></li>'}).join('')+'</ol>'
+    + '<aside class="cview" aria-hidden="true"><div class="cstage"><div class="cframe">'+CERTS.map(function(c,i){return '<img'+(i?'':' class="on"')+' loading="lazy" src="assets/certs/'+c[4]+'.jpeg" alt="">'}).join('')+'<span class="glare"></span><span class="cseal"><svg viewBox="0 0 92 92"><defs><path id="csp" d="M46,46 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs><text><textPath href="#csp">Verified · Credential · Verified · Credential ·</textPath></text></svg><b>✓</b></span></div></div>'
+    + '<div class="cmeta"><span class="cm-n"><b>01</b> / '+String(CERTS.length).padStart(2,'0')+'</span><span class="cm-iss"></span><a class="cm-v" href="#" target="_blank" rel="noopener">Verify ↗</a></div><div class="cnav">'+CERTS.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></aside>';
+  window.__CERTS = CERTS;
 
   /* lightbox */
   var lb=$('#lightbox'), lbImg=$('img',lb);
@@ -1534,16 +1568,6 @@ html.lit .rail .dot{background:#fff}
   $$('.yrbig').forEach(function(y){gsap.fromTo(y,{yPercent:30},{yPercent:-30,ease:'none',scrollTrigger:{trigger:y.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
   gsap.from('.ecard .cap',{scale:0,rotate:-90,duration:1,ease:'back.out(2)',stagger:.15,scrollTrigger:{trigger:'.edu',start:'top 75%'}});
 
-  /* certifications: deal from a stack */
-  var certEls=$$('.cert');
-  gsap.from(certEls,{
-    x:function(i,el){var r=el.getBoundingClientRect(),g=$('#certs').getBoundingClientRect();return (g.left+g.width/2)-(r.left+r.width/2)},
-    y:function(i,el){var r=el.getBoundingClientRect(),g=$('#certs').getBoundingClientRect();return (g.top+g.height/2)-(r.top+r.height/2)+80},
-    rotate:function(i){return (i-3.5)*6}, scale:.7, opacity:0,
-    duration:1.4, stagger:.07, ease:'expo.out',
-    scrollTrigger:{trigger:'#certs',start:'top 75%'}
-  });
-
   /* skills, principles, contact */
   gsap.from('.skill',{y:60,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.skill-list',start:'top 85%'}});
   gsap.from('.pcard',{y:100,rotateX:-30,opacity:0,stagger:.12,duration:1.2,ease:'expo.out',transformPerspective:900,scrollTrigger:{trigger:'.prin',start:'top 85%'}});
@@ -1678,7 +1702,7 @@ html.lit .rail .dot{background:#fff}
   });
 
   /* ---- holo shine offsets ---- */
-  qa('.cert,.ecard').forEach(function(c,i){c.style.setProperty('--k',i)});
+  qa('.ecard').forEach(function(c,i){c.style.setProperty('--k',i)});
 
   /* ---- scroll badge ---- */
   var sb=q('#scrollbadge'), arc=q('#sbarc'), pct=q('#sbpct');
@@ -1731,9 +1755,7 @@ html.lit .rail .dot{background:#fff}
   });
 
   /* ---- certificate images wipe in ---- */
-  qa('.cert .img').forEach(function(im,i){
-    gsap.fromTo(im,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.1,delay:.5+i*.07,ease:'expo.inOut',scrollTrigger:{trigger:'#certs',start:'top 75%'}});
-  });
+
 
   /* ---- education year numerals drift with the mouse ---- */
   if(fine) qa('.ecard').forEach(function(c){var y=q('.yrbig',c); c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(); gsap.to(y,{x:((e.clientX-r.left)/r.width-.5)*-40,duration:.8})})});
@@ -1948,6 +1970,48 @@ html.lit .rail .dot{background:#fff}
     var to=+m[1], o={v:0}, pad=m[1].length;
     gsap.to(o,{v:to,duration:1,ease:'power2.out',scrollTrigger:{trigger:e,start:'top 90%'},onUpdate:function(){tn.textContent=tn.textContent.replace(/\d+/,String(Math.round(o.v)).padStart(pad,'0'))}});
   });
+})();
+</script>
+
+<script id="certs-js">
+(function(){
+  var q=function(s,c){return (c||document).querySelector(s)}, qa=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var wall=q('#certs'); if(!wall) return;
+  var C=window.__CERTS||[], items=qa('.citem',wall), imgs=qa('.cframe img',wall), dots=qa('.cnav i',wall);
+  var frame=q('.cframe',wall), num=q('.cm-n b',wall), iss=q('.cm-iss',wall), ver=q('.cm-v',wall);
+  var lb=q('#lightbox'), lbImg=lb&&q('img',lb), active=-1, hoverLock=0;
+  var desktop=function(){return matchMedia('(min-width:901px)').matches};
+  function set(i){
+    if(i===active) return; active=i;
+    items.forEach(function(it,k){it.classList.toggle('on',k===i)});
+    imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===i)});
+    var c=C[i]; if(!c) return;
+    num.textContent=String(i+1).padStart(2,'0'); iss.textContent=c[3]+' · '+c[1]; ver.href='https://coursera.org/verify/'+c[4];
+    if(typeof gsap!=='undefined') gsap.fromTo(frame,{rotateY:i%2?-6:6},{rotateY:0,duration:1.1,ease:'expo.out'});
+  }
+  function open(src){if(!lb) return; lbImg.src=src; lb.classList.add('on')}
+  set(0);
+  items.forEach(function(it,i){
+    var b=q('.crow',it);
+    it.addEventListener('mouseenter',function(){if(desktop()){hoverLock=Date.now(); set(i)}});
+    b.addEventListener('focus',function(){set(i)});
+    b.addEventListener('click',function(){ if(!desktop()||active===i) open(b.dataset.src); else set(i) });
+  });
+  frame.addEventListener('click',function(){open(q('.crow',items[active]).dataset.src)});
+  frame.addEventListener('mousemove',function(e){
+    var r=frame.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    frame.style.setProperty('--gx',x*100+'%'); frame.style.setProperty('--gy',y*100+'%');
+    if(typeof gsap!=='undefined') gsap.to(frame,{rotateY:(x-.5)*10,rotateX:(.5-y)*8,duration:.6,ease:'power2.out'});
+  });
+  frame.addEventListener('mouseleave',function(){if(typeof gsap!=='undefined') gsap.to(frame,{rotateY:0,rotateX:0,duration:1,ease:'expo.out'})});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||typeof gsap==='undefined'||typeof ScrollTrigger==='undefined') return;
+  items.forEach(function(it,i){
+    ScrollTrigger.create({trigger:it,start:'top 55%',end:'bottom 55%',onToggle:function(s){if(s.isActive&&desktop()&&Date.now()-hoverLock>1200) set(i)}});
+  });
+  gsap.from(items,{y:30,opacity:0,filter:'blur(6px)',duration:1,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:wall,start:'top 80%'}});
+  gsap.from(q('.cstage',wall),{y:90,rotateX:22,opacity:0,duration:1.5,ease:'expo.out',transformPerspective:1200,scrollTrigger:{trigger:wall,start:'top 80%'}});
+  gsap.from(q('.cseal',wall),{scale:0,rotate:-120,duration:1.2,delay:.5,ease:'back.out(2)',scrollTrigger:{trigger:wall,start:'top 80%'}});
 })();
 </script>
 </body>
