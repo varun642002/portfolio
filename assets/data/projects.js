@@ -86,7 +86,9 @@ window.PORTFOLIO_DATA = {
     { cats: ['analytics', 'oss'], status: 'Open Source' },
     { cats: ['analytics', 'oss'], status: 'Open Source' },
     { cats: ['analytics'], status: 'Academic Project' },
-    { cats: ['engineering'], status: 'Academic Project' }
+    { cats: ['engineering'], status: 'Academic Project' },
+    { cats: ['business'], status: 'Live' },
+    { cats: ['business', 'mobile'], status: 'In Development' }
   ],
   filters: [
     ['all', 'All'], ['analytics', 'Analytics'], ['business', 'Business Software'],

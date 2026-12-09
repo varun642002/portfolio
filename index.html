@@ -214,7 +214,7 @@ h2 .serif{color:var(--accent);letter-spacing:-.02em}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ring-text{position:absolute;width:560px;height:560px;max-width:110%;animation:spin 30s linear infinite}
 .ring-text text{font:500 13px var(--mono);letter-spacing:5px;fill:var(--muted);text-transform:uppercase}
-.mock-note{font:400 9px var(--mono);color:#55555F;text-align:center}
+.mock-note{font:400 9px var(--mono);color:#8B8B94;text-align:center}
 
 /* IGNYT phone */
 .phone{position:relative;width:300px;height:610px;border-radius:46px;background:#050507;padding:12px;box-shadow:0 0 0 2px #2A2A32,0 60px 120px -30px rgba(255,107,0,.45),inset 0 0 0 1px #3A3A44;transform-style:preserve-3d;will-change:transform}
@@ -600,7 +600,7 @@ body{background:transparent}
 }
 .xp-toggle{display:inline-flex;gap:4px;padding:5px;border-radius:999px;border:1px solid var(--line);margin-top:34px}
 .xp-toggle button{font:500 12px var(--mono);letter-spacing:.04em;padding:8px 14px;border-radius:999px;color:var(--muted);transition:background .3s,color .3s}
-.xp-toggle button.on{background:var(--accent);color:#fff}
+.xp-toggle button.on{background:var(--accent);color:#050505}
 .xtree{display:none;margin-top:40px;border-radius:18px;background:#0A0A0D;border:1px solid #2E2E36;padding:22px 24px;font:400 14px/1.9 var(--mono);color:#C9C9D1;overflow-x:auto}
 .xtree.on{display:block}
 .xtree .hd{color:var(--violet);display:block}
@@ -657,6 +657,7 @@ html.lit .rail .dot{background:#fff}
 <canvas id="sparks" aria-hidden="true"></canvas>
 <button class="scrollbadge" id="scrollbadge" aria-label="Back to top"><svg class="txt" viewBox="0 0 86 86"><defs><path id="sbp" d="M43,43 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs><text><textPath href="#sbp">Scroll · Explore · Ignite · Build ·</textPath></text></svg><svg class="arc" viewBox="0 0 74 74"><circle cx="37" cy="37" r="33" fill="none" stroke="#26262E" stroke-width="2"/><circle id="sbarc" cx="37" cy="37" r="33" fill="none" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3"/></svg><b id="sbpct">0%</b></button>
 <div class="dock" id="dock"><span class="fc" id="fcount" title="Hidden embers glow across the page. Find them all.">✦ 0/8</span><a href="#projects">Work</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#education">Education</a><a class="opt" href="#certifications">Certs</a><a href="#contact">Contact</a><span class="clk"><i></i><b id="dclock">--:--</b><span class="z">IST</span></span></div>
+<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Toggle ambient sound (off)">♪ <span>Sound off</span></button>
 <div class="toast" id="toast" role="status"></div>
 <div class="rail" id="rail" aria-hidden="true"><span class="fill"></span><span class="dot"></span><span class="lbl"></span></div>
 <div class="grain" aria-hidden="true"></div>
@@ -664,7 +665,7 @@ html.lit .rail .dot{background:#fff}
 <div class="cursor" aria-hidden="true"><span>View</span></div>
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="cs-title" aria-hidden="true" data-lenis-prevent></div>
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Certificate preview"><img alt="Certificate"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Certificate preview"><img alt="Certificate" width="800" height="600"></div>
 
 <div class="loader" aria-hidden="true">
   <div class="top"><span>Varun S — Portfolio</span><span>©2026</span></div>
@@ -1086,6 +1087,22 @@ html.lit .rail .dot{background:#fff}
         <p>Design and development of an effective braking system for a Formula Student car — braking performance, vehicle safety and component selection.</p>
         <div class="chips"><span class="chip">Brake design</span><span class="chip">Vehicle dynamics</span><span class="chip">Safety</span></div>
       </article>
+      <article class="wcard">
+        <div class="wthumb"><div class="gen"><svg viewBox="0 0 200 120"><rect x="10" y="10" width="180" height="100" rx="10" fill="#16161B" stroke="#2E2E36"/><g fill="#FF6B00"><rect class="gb" x="30" y="72" width="16" height="28" rx="3"/><rect class="gb" x="56" y="54" width="16" height="46" rx="3"/><rect class="gb" x="82" y="62" width="16" height="38" rx="3"/><rect class="gb" x="108" y="40" width="16" height="60" rx="3"/><rect class="gb" x="134" y="48" width="16" height="52" rx="3"/></g></svg></div></div>
+        <span class="num">09</span><span class="tag">Enterprise · Multi-branch</span>
+        <h4>Ponnar Sankar ERP</h4>
+        <p>Sales, GST invoicing, stock transfers, service job cards, ledgers and payroll for a head office and five branches.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div>
+        <a class="go" href="https://ponnarsankarerp.in/" target="_blank" rel="noopener">Live app ↗</a>
+      </article>
+      <article class="wcard">
+        <div class="wthumb"><div class="gen"><svg viewBox="0 0 200 120"><rect x="10" y="10" width="180" height="100" rx="10" fill="#16161B" stroke="#2E2E36"/><g fill="#FF6B00"><rect class="gb" x="30" y="72" width="16" height="28" rx="3"/><rect class="gb" x="56" y="54" width="16" height="46" rx="3"/><rect class="gb" x="82" y="62" width="16" height="38" rx="3"/><rect class="gb" x="108" y="40" width="16" height="60" rx="3"/><rect class="gb" x="134" y="48" width="16" height="52" rx="3"/></g></svg></div></div>
+        <span class="num">10</span><span class="tag">SaaS · Fitness business</span>
+        <h4>IGNYT Coach</h4>
+        <p>Clients, programmes, meal plans, check-ins, messaging and billing for trainers and gyms.</p>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">Next.js</span><span class="chip">PostgreSQL</span></div>
+        <a class="go" href="https://ignyt-coach.vercel.app/" target="_blank" rel="noopener">Live app ↗</a>
+      </article>
     </div>
   </div>
 </section>
@@ -1094,7 +1111,7 @@ html.lit .rail .dot{background:#fff}
 <section id="experience" class="wrap">
   <div class="eyebrow">04 <i>/ Experience</i></div>
   <h2><span class="split-line"><span>Where I've</span></span><span class="split-line"><span><span class="serif">done the work.</span></span></span></h2>
-  <div class="xp-toggle" role="tablist"><button class="on" data-v="tl">Timeline</button><button data-v="tree">~/experience</button></div>
+  <div class="xp-toggle" role="group" aria-label="Experience view"><button class="on" data-v="tl">Timeline</button><button data-v="tree">~/experience</button></div>
   <div class="xtree" id="xtree" aria-label="Experience as a file tree"></div>
   <div class="tl">
     <div class="tl-line"><i></i></div>

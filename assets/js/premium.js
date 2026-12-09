@@ -7,6 +7,9 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var esc = function (x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
+  /* heading hierarchy: card titles sit under section h2s */
+  $$('main h4').forEach(function (h) { h.setAttribute('role', 'heading'); h.setAttribute('aria-level', '3'); });
+
   /* ---------- navigation ---------- */
   var nav = $('nav'), btn = $('#navbtn'), drawer = $('#drawer');
   function setDrawer(open) {
@@ -96,7 +99,11 @@
     s.onload = initHero; s.onerror = function () { /* static hero stays */ };
     document.head.appendChild(s);
   }
-  if ('requestIdleCallback' in window) requestIdleCallback(loadThree, { timeout: 2500 }); else setTimeout(loadThree, 1200);
+  /* desktop only; wait for first interaction or 4s so it never blocks first paint */
+  if (innerWidth >= 900) {
+    var started = false, go = function () { if (started) return; started = true; removeEventListener('pointermove', go); removeEventListener('scroll', go); loadThree(); };
+    addEventListener('pointermove', go, { passive: true }); addEventListener('scroll', go, { passive: true }); setTimeout(go, 4000);
+  }
 
   /* ---------- case-study strip + modal ---------- */
   var strip = $('#cstrip'), modal = $('#cs'), lastFocus = null;
@@ -189,6 +196,25 @@
       location.href = href;
     });
   }
+
+
+  /* ---------- optional ambient sound (off by default) ---------- */
+  var sb = $('#snd'), ac = null, nodes = null;
+  if (sb) sb.addEventListener('click', function () {
+    var on = sb.getAttribute('aria-pressed') !== 'true';
+    try {
+      if (on) {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        if (!nodes) {
+          var g = ac.createGain(); g.gain.value = 0; g.connect(ac.destination);
+          var o1 = ac.createOscillator(), o2 = ac.createOscillator(); o1.type = 'sine'; o2.type = 'sine'; o1.frequency.value = 110; o2.frequency.value = 164.8;
+          o1.connect(g); o2.connect(g); o1.start(); o2.start(); nodes = { g: g, o: [o1, o2] };
+        }
+        ac.resume(); nodes.g.gain.linearRampToValueAtTime(.04, ac.currentTime + 1.2);
+      } else if (nodes) { nodes.g.gain.linearRampToValueAtTime(0, ac.currentTime + .6); }
+    } catch (e) { return; }
+    sb.setAttribute('aria-pressed', on ? 'true' : 'false'); sb.setAttribute('aria-label', 'Toggle ambient sound (' + (on ? 'on' : 'off') + ')'); $('span', sb).textContent = on ? 'Sound on' : 'Sound off';
+  });
 
   /* ---------- mark loaded for CSS hooks ---------- */
   document.documentElement.classList.add('premium');
