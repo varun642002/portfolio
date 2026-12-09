@@ -21,9 +21,15 @@
 <meta name="twitter:image" content="https://varun642002.github.io/portfolio/assets/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://varun642002.github.io/portfolio/#person","name":"Varun S","url":"https://varun642002.github.io/portfolio/","jobTitle":"Business Analyst and Product Engineer","address":{"@type":"PostalAddress","addressCountry":"IN","addressRegion":"Tamil Nadu"},"sameAs":["https://github.com/varun642002","https://www.linkedin.com/in/varun64200/"],"knowsAbout":["Business analytics","Power BI","SQL","Full-stack development","FastAPI","React"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"CMS Business School, JAIN (Deemed-to-be University)"},{"@type":"CollegeOrUniversity","name":"Bannari Amman Institute of Technology"}]},{"@type":"WebSite","@id":"https://varun642002.github.io/portfolio/#site","url":"https://varun642002.github.io/portfolio/","name":"Varun S — Portfolio","inLanguage":"en","publisher":{"@id":"https://varun642002.github.io/portfolio/#person"}},{"@type":"ItemList","name":"Flagship projects","itemListElement":[{"@type":"ListItem","position":1,"name":"IGNYT","url":"https://ignytfit.in/"},{"@type":"ListItem","position":2,"name":"Ponnar Sankar ERP","url":"https://ponnarsankarerp.in/"},{"@type":"ListItem","position":3,"name":"Claude Code Toolkit","url":"https://github.com/varun642002"},{"@type":"ListItem","position":4,"name":"IGNYT Coach","url":"https://ignyt-coach.vercel.app/"},{"@type":"ListItem","position":5,"name":"Nova Browser","url":"https://github.com/varun642002/nova-browser"}]}]}</script>
 <link rel="icon" href="assets/icon-512.png">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin>
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin>
+<link rel="preload" as="script" href="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap"></noscript>
 <style>
 :root{
   --bg:#050505; --bg2:#0B0B0B; --surface:#17171C; --line:#26262E;
@@ -1280,10 +1286,10 @@ html.lit .rail .dot{background:#fff}
 <div class="bigname" aria-hidden="true"><span>VARUN</span></div>
 <footer><div class="wrap"><span>© 2026 Varun S</span><span>Local time <span class="clock">--:--</span> IST</span><a href="#top">Back to top ↑</a></div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" crossorigin defer></script>
+<script>/*DOMContentLoaded-wrapped*/document.addEventListener("DOMContentLoaded",function(){
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -1375,30 +1381,29 @@ html.lit .rail .dot{background:#fff}
   function size(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
   function spawn(init){return{x:Math.random()*W,y:init?Math.random()*H:H+10,r:Math.random()*2.2+.4,vy:-(Math.random()*.9+.3),vx:(Math.random()-.5)*.3,life:0,max:Math.random()*400+200,h:Math.random()<.8?18:38}}
   size(); addEventListener('resize',size);
-  var N = reduce?0:(innerWidth<600?70:160);
+  var N = reduce?0:(innerWidth<600?40:90);
   for(var i=0;i<N;i++) P.push(spawn(true));
   cv.parentElement.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
   cv.parentElement.addEventListener('mouseleave',function(){mouse.x=mouse.y=-999});
   var heroVisible=true;
   if('IntersectionObserver' in window) new IntersectionObserver(function(en){heroVisible=en[0].isIntersecting}).observe(cv);
-  (function loop(){
-    if(heroVisible){
-      ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation='lighter';
-      for(var i=0;i<P.length;i++){
-        var p=P[i]; p.life++;
-        var dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy)||1;
-        if(d<140){p.vx+=dx/d*.08;p.vy+=dy/d*.05}
-        p.vx*=.98; p.x+=p.vx+Math.sin((p.life+i)*.02)*.25; p.y+=p.vy;
-        var a=Math.sin(Math.PI*Math.min(p.life/p.max,1));
-        var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
-        g.addColorStop(0,'hsla('+p.h+',100%,62%,'+a+')'); g.addColorStop(1,'hsla('+p.h+',100%,50%,0)');
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*5,0,6.283); ctx.fill();
-        if(p.life>p.max||p.y<-20) P[i]=spawn(false);
-      }
-      ctx.globalCompositeOperation='source-over';
-    }
+  var SPR=(function(){var o={};[18,38].forEach(function(h){var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');var g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'hsla('+h+',100%,62%,1)');g.addColorStop(1,'hsla('+h+',100%,50%,0)');x.fillStyle=g;x.fillRect(0,0,64,64);o[h]=c});return o})();
+  var lastT=0;
+  (function loop(t){
     requestAnimationFrame(loop);
-  })();
+    if(!heroVisible||document.hidden||t-lastT<30) return; lastT=t;
+    ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation='lighter';
+    for(var i=0;i<P.length;i++){
+      var p=P[i]; p.life++;
+      var dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      if(d<140){p.vx+=dx/d*.08;p.vy+=dy/d*.05}
+      p.vx*=.98; p.x+=p.vx+Math.sin((p.life+i)*.02)*.25; p.y+=p.vy;
+      ctx.globalAlpha=Math.sin(Math.PI*Math.min(p.life/p.max,1));
+      var r=p.r*10; ctx.drawImage(SPR[p.h],p.x-r/2,p.y-r/2,r,r);
+      if(p.life>p.max||p.y<-20) P[i]=spawn(false);
+    }
+    ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  })(0);
 
   /* scramble */
   function scramble(el){
@@ -1462,9 +1467,9 @@ html.lit .rail .dot{background:#fff}
   /* preloader */
   var count={v:0}, tl=gsap.timeline();
   tl.to('.loader .word span',{y:0,duration:.9,stagger:.07,ease:'expo.out'})
-    .to(count,{v:100,duration:1.8,ease:'power2.inOut',onUpdate:function(){$('.loader .count').textContent=Math.round(count.v)}},0)
-    .to('.loader .bar i',{width:'100%',duration:1.8,ease:'power2.inOut'},0)
-    .to('.loader .word span',{y:'-110%',duration:.6,stagger:.04,ease:'expo.in'},'+=.1')
+    .to(count,{v:100,duration:.9,ease:'power2.inOut',onUpdate:function(){$('.loader .count').textContent=Math.round(count.v)}},0)
+    .to('.loader .bar i',{width:'100%',duration:.9,ease:'power2.inOut'},0)
+    .to('.loader .word span',{y:'-110%',duration:.6,stagger:.04,ease:'expo.in'},'+=0')
     .to('.curtain i',{scaleY:1,duration:.55,stagger:.06,ease:'expo.in'},'-=.3')
     .add(function(){var l=$('.loader');l.parentNode.removeChild(l);document.body.classList.remove('loading');if(lenis)lenis.start();ScrollTrigger.refresh()})
     .set('.curtain i',{transformOrigin:'top'})
@@ -1686,8 +1691,9 @@ html.lit .rail .dot{background:#fff}
 
   addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
-</script>
-<script id="lively-js">
+
+});</script>
+<script id="lively-js">/*DOMContentLoaded-wrapped*/document.addEventListener("DOMContentLoaded",function(){
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -1835,9 +1841,10 @@ html.lit .rail .dot{background:#fff}
   /* ---- orb throws sparks when hovered ---- */
   var orb=q('.orb'); var ot=0;
 })();
-</script>
 
-<script id="lively-js-2">
+});</script>
+
+<script id="lively-js-2">/*DOMContentLoaded-wrapped*/document.addEventListener("DOMContentLoaded",function(){
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var q=function(s,c){return (c||document).querySelector(s)}, qa=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -1934,9 +1941,10 @@ html.lit .rail .dot{background:#fff}
     (function f(){var vx=tx-pvx; pvx+=vx*.12; pvy+=(ty-pvy)*.12; pv.style.transform='translate('+(pvx+24)+'px,'+(pvy-90)+'px) rotate('+Math.max(-12,Math.min(12,vx*.08))+'deg)'; requestAnimationFrame(f)})();
   }
 })();
-</script>
 
-<script id="lively-js-3">
+});</script>
+
+<script id="lively-js-3">/*DOMContentLoaded-wrapped*/document.addEventListener("DOMContentLoaded",function(){
 (function(){
   var q=function(s,c){return (c||document).querySelector(s)}, qa=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, G=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
@@ -1982,9 +1990,10 @@ html.lit .rail .dot{background:#fff}
     gsap.from('.pc-stamp',{scale:2.4,rotate:-40,opacity:0,duration:.9,ease:'back.out(2)',scrollTrigger:{trigger:'.pc-wrap',start:'top 90%'}});
   }
 })();
-</script>
 
-<script id="lively-js-4">
+});</script>
+
+<script id="lively-js-4">/*DOMContentLoaded-wrapped*/document.addEventListener("DOMContentLoaded",function(){
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if(typeof gsap==='undefined'||typeof ScrollTrigger==='undefined') return;
@@ -2036,9 +2045,10 @@ html.lit .rail .dot{background:#fff}
     gsap.to(o,{v:to,duration:1,ease:'power2.out',scrollTrigger:{trigger:e,start:'top 90%'},onUpdate:function(){tn.textContent=tn.textContent.replace(/\d+/,String(Math.round(o.v)).padStart(pad,'0'))}});
   });
 })();
-</script>
 
-<script id="certs-js">
+});</script>
+
+<script id="certs-js">/*DOMContentLoaded-wrapped*/document.addEventListener("DOMContentLoaded",function(){
 (function(){
   var q=function(s,c){return (c||document).querySelector(s)}, qa=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
   var wall=q('#certs'); if(!wall) return;
@@ -2064,8 +2074,9 @@ html.lit .rail .dot{background:#fff}
   gsap.fromTo(cards,{y:90,rotateX:-18,opacity:0,filter:'blur(6px)'},{y:0,rotateX:0,opacity:1,filter:'blur(0px)',duration:1.3,stagger:{each:.08,grid:'auto',from:'start'},ease:'expo.out',transformPerspective:1200,scrollTrigger:{trigger:wall,start:'top 82%'},clearProps:'filter'});
   gsap.fromTo(qa('.cc-img img',wall),{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.2,stagger:.08,delay:.25,ease:'expo.inOut',scrollTrigger:{trigger:wall,start:'top 82%'}});
 })();
-</script>
-<script src="assets/data/projects.js"></script>
-<script src="assets/js/premium.js"></script>
+
+});</script>
+<script src="assets/data/projects.js" defer></script>
+<script src="assets/js/premium.js" defer></script>
 </body>
 </html>

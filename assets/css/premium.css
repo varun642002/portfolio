@@ -146,3 +146,12 @@ nav.compact .wrap{height:58px}
 .snd[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
 @media (max-width:700px){.snd{bottom:78px}}
 .msg b{color:#b8390b}
+
+/* ---------- performance overrides ---------- */
+.grain{animation:none;inset:0;opacity:.05}
+.blob,.bgfx i{filter:none}
+nav{mix-blend-mode:normal}
+.cursor,.cursor-dot{mix-blend-mode:normal}
+.branches{backdrop-filter:none;background:rgba(17,17,21,.96)}
+.band{contain:paint}
+@media (max-width:700px){.snd span{display:none}.snd{padding:9px 12px;opacity:.85}}
